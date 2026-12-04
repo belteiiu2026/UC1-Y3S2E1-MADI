@@ -161,8 +161,5 @@ void main(){
     staff.working();
 
 
-    // Encapsulcation 
-    var cat = Cat();
-    cat.name  = "ABC";
-    print("${cat._name}");
+   
 }
