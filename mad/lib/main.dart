@@ -1,17 +1,28 @@
 
 import 'package:flutter/material.dart';
-
-String yourName = "Chivon Chhai";
+import 'package:mad/home_screen.dart';
 
 void main(){
-  // Control
-  var message = Text("Hi, $yourName");
-  // Layout
-  var layout = Center(child: message,);
-  // Screen
-  var screen = Scaffold(body: layout,);
-   // Root
-   var root = MaterialApp(home: screen,);
-
-   runApp(root);
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(App());
 }
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    final homeScreen = HomeScreen();
+
+    // Root
+    final root = MaterialApp(
+      home: homeScreen,
+    );
+
+    return root;
+  }
+}
+
+
+
