@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:mad/home_screen.dart';
+import 'package:mad/startup_screen.dart';
 
 void main(){
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +18,7 @@ class App extends StatelessWidget {
 
     // Root
     final root = MaterialApp(
-      home: homeScreen,
+      home: StartupScreen(),
     );
 
     return root;
