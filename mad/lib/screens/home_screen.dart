@@ -6,8 +6,34 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _State extends State<HomeScreen> {
+  // state
+  List<String> imgList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    print("function initState...");
+    _loadImageData();
+  }
+
+  void _loadImageData() async {
+    await Future.delayed(Duration(seconds: 1));
+     final imgList2 = List.generate(10, (i){
+       return "assets/images/image1.png";
+     }).toList();
+     setState(() {
+       imgList = imgList2;
+     });
+
+     print("imgList : ${imgList.length}");
+     print("function _loadImageData...");
+  }
+
   @override
   Widget build(BuildContext context) {
+
+    print("function build....");
+
     final message = Text(
       "Hi, MAD",
       style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
@@ -42,7 +68,7 @@ class _State extends State<HomeScreen> {
         children: [
           Text(
             "ពេញនិយមបំផុត",
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           Text(
             "មើលទាំងអស់",
@@ -52,21 +78,21 @@ class _State extends State<HomeScreen> {
       ),
     );
 
-    final image = Padding(
-      padding: EdgeInsetsGeometry.only(left: 8),
-      child: Image.asset("assets/images/image1.png", height: 200),
-    );
-
-    List<Widget> images = List.generate(10, (i) {
-      return image;
+    List<Widget> images = imgList.map((m) {
+      return Padding(
+        padding: EdgeInsetsGeometry.only(left: 8),
+        child: Image.asset(m, height: 200),
+      );
     }).toList();
 
     final imageLayout = SizedBox(
       height: 150,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(children: images),
-      ),
+      child: imgList.length == 0
+          ? Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(children: images),
+            ),
     );
 
     final layout = Column(children: [_searchTextField, topTitle, imageLayout]);

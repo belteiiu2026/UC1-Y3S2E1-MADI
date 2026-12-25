@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
-import 'package:mad/home_screen.dart';
-import 'package:mad/startup_screen.dart';
+import 'package:mad/screens/home_screen.dart';
+import 'package:mad/screens/startup_screen.dart';
 
 void main(){
   WidgetsFlutterBinding.ensureInitialized();

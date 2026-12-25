@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mad/home_screen.dart';
+import 'package:mad/screens/home_screen.dart';
 
 class StartupScreen extends StatefulWidget {
   const StartupScreen({super.key});
